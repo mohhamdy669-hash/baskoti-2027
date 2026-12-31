@@ -4,12 +4,12 @@ window.LOVE_PHOTOS = [
     "src": "photos/memory-18.webp",
     "caption": "٧ أغسطس ٢٠٢٦ — يوم خطوبتنا، بداية فصل جديد في حكايتنا 💍",
     "memory": "دعوة خطوبتنا",
-    "engagement": true
+    "cover": true
   },
   {
     "src": "photos/memory-16.webp",
     "caption": "نفسي أفضل أبصلك كده العمر كله",
-    "cover": true
+    "engagement": true
   },
   {
     "src": "photos/memory-08.webp",

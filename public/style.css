@@ -58,7 +58,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:700;line-height:1.45}h1{font-size:clamp(26px,
 .hero-heart{font-size:70px;filter:drop-shadow(0 0 22px #ff71a477);animation:heartbeat 1.6s ease-in-out infinite;margin:3px 0 4px;line-height:1.5}
 @keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}25%{transform:scale(1)}35%{transform:scale(1.1)}}
 .final-title{font-size:clamp(27px,6vw,43px);color:#ffb5cf}.letter{width:100%;max-width:585px;background:linear-gradient(155deg,#fff3e9,#ffecf4);color:#4f2942;border-radius:22px;margin:23px 0 0;text-align:right;padding:clamp(20px,5vw,34px);position:relative;box-shadow:0 18px 45px #0b071e44;line-height:2.1;font-size:clamp(14px,2.8vw,16px)}.letter:before{content:"♥";position:absolute;top:10px;left:16px;font-size:24px;color:#d96d98}.letter h3{font-size:20px;color:#9d315d;margin:0 0 9px}.letter p+p{margin-top:10px}.letter .signature{text-align:left;font-weight:700;color:#a33b67;margin-top:18px}
-.memories{width:100%;max-width:585px;margin:26px 0 0;text-align:right}.memories h3{font-size:18px;margin:0 0 11px;color:#fff}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.photo-button{display:block;position:relative;border:0;border-radius:15px;overflow:hidden;aspect-ratio:3/4;background:#352640;padding:0;box-shadow:0 8px 20px #0e071c60}.photo-button:first-child{aspect-ratio:3/4}.photo-button img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .4s}.photo-button:hover img{transform:scale(1.06)}
+.memories{width:100%;max-width:585px;margin:26px 0 0;text-align:right}.memories h3{font-size:18px;margin:0 0 11px;color:#fff}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.photo-button{display:block;position:relative;border:0;border-radius:15px;overflow:hidden;aspect-ratio:3/4;background:#352640;padding:0;box-shadow:0 8px 20px #0e071c60}.photo-button:first-child{aspect-ratio:3/4}.photo-button img{width:100%;height:100%;display:block;object-fit:contain;}
 .photo-grid .photo-button:nth-child(2n){animation:photo .6s .15s both}.photo-grid .photo-button:nth-child(2n+1){animation:photo .6s both}
 @keyframes photo{from{opacity:0;transform:translateY(15px) rotate(-3deg)}to{opacity:1;transform:none}}
 dialog{background:#171022;border:1px solid #ffffff40;border-radius:20px;max-width:min(90vw,720px);max-height:90svh;padding:14px;color:white;box-shadow:0 10px 60px #0009}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}dialog img{display:block;max-height:70svh;max-width:100%;object-fit:contain;border-radius:12px;margin:auto}dialog button{display:block;margin:10px auto 0}.photo-credit{font-size:11px;color:var(--muted);margin-top:9px}
@@ -171,9 +171,9 @@ footer{text-align:center;color:#8e819e;font-size:11px;line-height:2;margin:20px 
 
 /* Personal photo adventure */
 .intro-photo{position:relative;isolation:isolate;margin:16px auto 20px;width:min(100%,300px);height:180px;border-radius:18px;overflow:hidden;border:1px solid #ffb6cb80;box-shadow:0 12px 40px #10091d70;transform:rotate(-2deg)}
-.intro-photo img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
-.intro-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#170d20cf);z-index:0;pointer-events:none}
-.intro-photo span{position:absolute;z-index:1;bottom:8px;right:0;left:0;text-align:center;font-size:12px;color:#fff5ea;font-weight:700;text-shadow:0 2px 4px #000}
+.intro-photo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+
+
 .engagement-reveal{display:flex;align-items:center;gap:16px;text-align:right;width:100%;max-width:550px;margin:17px auto 0;padding:13px;border:1px solid #ffd28a65;border-radius:19px;background:linear-gradient(130deg,#f8d5981a,#ff74a619);animation:photo .55s both}
 .engagement-art{display:block;flex:none;width:clamp(90px,27%,145px);max-height:225px;object-fit:contain;border-radius:11px}
 .engagement-reveal div{flex:1;min-width:0}.engagement-reveal span{font-size:27px;display:block}.engagement-reveal strong{display:block;font-size:clamp(15px,4.2vw,24px);color:var(--gold);line-height:1.7}.engagement-reveal p{font-size:12px;color:var(--ink);line-height:1.9}
@@ -195,13 +195,23 @@ footer{text-align:center;color:#8e819e;font-size:11px;line-height:2;margin:20px 
 .album-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 13px}
 .album-head h3{font-size:20px;margin-bottom:3px}.album-head p{font-size:12px;color:var(--muted)}.album-head>span{color:var(--gold);font-size:12px;white-space:nowrap}
 .film-frame{background:#fff1e5;color:#59374d;border-radius:18px;padding:10px;box-shadow:0 10px 35px #0e071c60;isolation:isolate}
-.slide-image{display:grid;place-items:center;position:relative;width:100%;height:clamp(260px,71vw,420px);background:radial-gradient(ellipse,#4d304a,#21192d);border-radius:11px;overflow:hidden;border:none;padding:0}
-.slide-image img{max-width:100%;width:100%;height:100%;object-fit:contain;display:block}
+.slide-image{display:block;position:relative;width:100%;height:clamp(280px,66svh,560px);background:#21192d;border-radius:11px;overflow:hidden;border:none;padding:0}
+.slide-image img{position:absolute;inset:0;max-width:100%;max-height:100%;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;display:block}
 .slide-image img.slide-in{animation:slideIn .55s ease both}
-@keyframes slideIn{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
-.film-caption{text-align:center;padding:13px 5px 4px;display:grid;gap:6px;min-height:74px;align-content:center}.film-caption p{font-size:14px;font-weight:700;line-height:1.7}.film-caption small{font:600 11px system-ui;color:#915c78}
+@keyframes slideIn{from{opacity:0}to{opacity:1}}
+.film-counter{text-align:center;padding:7px 2px 0;line-height:1.4}.film-counter small{font:600 11px system-ui;color:#915c78}
 .album-controls{display:flex;justify-content:space-between;gap:8px;margin:11px 0 0}.album-controls .secondary{min-height:44px;flex:1;font-size:13px;padding:7px 10px}.album-controls .secondary:nth-child(2){flex:3}
 .all-memories{margin-top:15px}.all-memories summary{padding:14px;background:#ffffff0a;border:1px solid #ffffff27;border-radius:12px;cursor:pointer;font-weight:700;color:#ffbad3;font-size:13px}.all-memories[open] summary{margin-bottom:12px}
 .photo-button img{object-fit:contain;background:#24172f}.album-last{color:#ffd5e6;text-align:center;font-size:14px;line-height:2;margin:16px 0}
-@media(max-width:520px){.intro-photo{height:155px;width:min(100%,270px)}.progress{gap:2px}.step span{width:23px;height:23px;font-size:10px}.step small{font-size:7.5px}.progress:before{top:11px}.memory-card{border-radius:9px}.engagement-reveal{gap:10px;padding:9px}.film-caption p{font-size:13px}}
+@media(max-width:520px){.intro-photo{height:155px;width:min(100%,270px)}.progress{gap:2px}.step span{width:23px;height:23px;font-size:10px}.step small{font-size:7.5px}.progress:before{top:11px}.memory-card{border-radius:9px}.engagement-reveal{gap:10px;padding:9px}}
 @media(max-width:360px){.step small{display:none}.step.current small{display:block;font-size:8px}.step{min-width:0}.step span{width:22px;height:22px}.puzzle-board{max-width:270px}}
+
+/* Show the complete original image, in every final-gallery view. No captions or zoom crop. */
+.intro-photo{background:#24172f;height:auto;aspect-ratio:3/4;width:min(100%,250px)}
+.intro-photo img,.photo-button img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;transform:none}
+.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.photo-button{width:100%;min-width:0;min-height:0;aspect-ratio:3/4}
+.photo-button:hover img{transform:none}
+.photo-dialog{box-sizing:border-box;width:min(94vw,840px);max-width:94vw;max-height:95svh;padding:10px;overflow:auto}
+.photo-dialog img{display:block;width:100%;height:min(74svh,680px);max-height:74svh;max-width:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;margin:0 auto;border-radius:8px}
+@media(max-width:520px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slide-image{height:clamp(250px,61svh,500px)}.intro-photo{width:min(100%,200px)}}

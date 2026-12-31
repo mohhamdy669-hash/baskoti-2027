@@ -51,7 +51,7 @@ function showIntro(focus=false){
   <div class="hero-year" aria-label="2027"><span class="spark s1">✦</span><span class="spark s2">♥</span><span class="spark s3">✧</span><span class="spark s4">✦</span><span class="number">2027</span></div>
   <h1>يا <span class="pink">بسكوتي</span>، جاهزة؟</h1>
   <p class="subtitle">قولت أعملك حاجة مختلفة السنة دي يا تويتي. ٨ ألعاب وتحديات كده هتلعبيهم وفي الآخر فيه مفاجأة ليكي. ومتقلقيش من النتيجة، إنتي كسبانة قلبي من زمان 😂❤️</p>
-  ${coverPhoto?`<div class="intro-photo"><img src="${photoSource(coverPhoto)}" alt="صورتنا سوا"><span>من 2026 لكل السنين الجاية ♡</span></div>`:''}
+  ${coverPhoto?`<div class="intro-photo"><img src="${photoSource(coverPhoto)}" alt="دعوة خطوبتنا"></div>`:''}
   <div id="countdown" class="countdown"></div><div class="count-caption" id="count-caption">العد التنازلي للسنة الجديدة · بتوقيت مصر</div>
   <div class="actions" style="margin-top:0"><button class="primary" id="begin">يلا بينا يا بسكوتي 💌 <span aria-hidden="true">←</span></button></div>
   <p class="micro">ملحوظة: لو ضحكتي، كده أنا كسبت.</p>`,focus);
@@ -133,7 +133,7 @@ function showBestDay(){
     <div class="day-options">${dayOptions.map((d,i)=>`<button class="day-option" data-day="${i}" aria-pressed="false"><span class="day-option-icon">${d.emoji}</span><span><strong>${d.title}</strong><small>${d.sub}</small></span><span class="day-check" aria-hidden="true">♡</span></button>`).join('')}</div>
     <div class="reaction best-day-result" id="day-reaction" role="status" hidden></div>
     <div id="engagement-reveal" class="engagement-reveal" hidden>
-    ${engagementPhoto?`<img src="${photoSource(engagementPhoto)}" alt="دعوة خطوبتنا" class="engagement-art">`:''}
+    ${engagementPhoto?`<img src="${photoSource(engagementPhoto)}" alt="صورتنا سوا" class="engagement-art">`:''}
     <div><span>💍</span><strong>٧ أغسطس ٢٠٢٦</strong><p>اليوم اللي قلنا فيه للدنيا إننا لبعض. وإن شاء الله السنة دي نحتفل بفرحنا!</p></div></div>
     <div class="actions"><button class="primary" id="day-next" disabled>يلا نكمل سوا ←</button></div>`);
   stage.querySelectorAll('.day-option').forEach(btn=>btn.onclick=()=>{
@@ -458,18 +458,18 @@ function addPhotos(){
   const container=document.querySelector('#memories');container.className='memories';
   container.innerHTML=`
     <div class="album-head"><div><h3>ألبوم حكايتنا 📸</h3><p>من أحلى يوم في 2026 لكل أيامنا الجاية</p></div><span>♥ ${photos.length} ذكرى</span></div>
-    <div class="film-frame"><button id="slide-image" class="slide-image" aria-label="كبّري الصورة"><img id="slide-photo" alt=""></button><div class="film-caption"><p id="slide-caption"></p><small id="slide-count" dir="ltr"></small></div></div>
+    <div class="film-frame"><button id="slide-image" class="slide-image" aria-label="كبّري الصورة"><img id="slide-photo" alt=""></button><div class="film-counter"><small id="slide-count" dir="ltr"></small></div></div>
     <div class="album-controls"><button id="slide-prev" class="secondary" aria-label="الصورة السابقة">→</button><button id="slide-toggle" class="secondary" aria-pressed="false">⏸ وقفي العرض</button><button id="slide-next" class="secondary" aria-label="الصورة التالية">←</button></div>
     <details class="all-memories"><summary>شوفي كل صورنا 💗</summary><div class="photo-grid"></div></details>
     <p class="album-last">نفسي نملّي الألبوم ده بصور أكتر، وأول صورة جديدة إن شاء الله من فرحنا يا حبيبتي 💍</p>`;
-  let index=0,playing=!reduce,loaded=false;
-  const img=document.querySelector('#slide-photo'),caption=document.querySelector('#slide-caption'),counter=document.querySelector('#slide-count'),toggle=document.querySelector('#slide-toggle');
+  let index=0,playing=!reduce;
+  const img=document.querySelector('#slide-photo'),counter=document.querySelector('#slide-count'),toggle=document.querySelector('#slide-toggle');
   const update=()=>{
     if(active!==9)return;
     const p=photos[index];
     img.src=photoSource(p);img.alt=p.caption||'ذكرى من ذكرياتنا';
     img.classList.remove('slide-in');void img.offsetWidth;img.classList.add('slide-in');
-    caption.textContent=p.caption||'دايمًا سوا';counter.textContent=(index+1)+' / '+photos.length;
+    counter.textContent=(index+1)+' / '+photos.length;
   };
   const advance=delta=>{index=(index+delta+photos.length)%photos.length;update()};
   const resetTimer=()=>{clearInterval(slideTimer);slideTimer=playing?setInterval(()=>{if(!document.hidden&&!document.querySelector('dialog[open]'))advance(1)},4500):null;toggle.textContent=playing?'⏸ وقفي العرض':'▶ شغّلي العرض';toggle.setAttribute('aria-pressed',String(!playing))};
@@ -486,11 +486,10 @@ function addPhotos(){
   update();resetTimer();
 }
 function openPhoto(photo,i){
-  const d=document.createElement('dialog');
+  const d=document.createElement('dialog');d.className='photo-dialog';
   const img=new Image();img.src=photoSource(photo);img.alt=photo.caption||'ذكرياتنا '+(i+1);
   const close=document.createElement('button');close.textContent='رجوع';close.className='secondary';close.onclick=()=>d.close();
   d.append(img);
-  if(photo.caption){const caption=document.createElement('p');caption.className='photo-credit';caption.textContent=photo.caption;d.append(caption);}
   d.append(close);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
 }
 let animationFrame=0, fireworksEnd=0, fireworksLast=0, particles=[];
